@@ -297,6 +297,20 @@ h3 {
   color: var(--gold);
 }
 
+.hero-venue {
+  margin: 0.45rem 0 0;
+  font-size: 0.96rem;
+}
+
+.hero-venue a {
+  color: var(--text-muted);
+  text-decoration-color: var(--gold);
+}
+
+.hero-venue a:hover {
+  color: var(--forest);
+}
+
 .hero-countdown {
   margin: 0.65rem 0 0;
   font-size: 0.92rem;

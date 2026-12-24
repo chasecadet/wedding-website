@@ -65,9 +65,12 @@ def resolve_gcloud_binary() -> str:
 
 SITE_CONFIG: dict[str, Any] = {
     "coupleNames": "Chase & Ashley",
-    "weddingDateDisplay": "Saturday, September 18, 2027",
-    "weddingDateIso": "2027-09-18T16:00:00-06:00",
-    "locationDisplay": "Colorado Rockies",
+    "weddingDateDisplay": "Tuesday, September 14, 2027",
+    "weddingDateIso": "2027-09-14T16:00:00-06:00",
+    "locationDisplay": "Estes Park, Colorado",
+    "venueName": "Black Canyon Inn",
+    "venueAddress": "800 MacGregor Ave, Estes Park, CO 80517",
+    "venueUrl": "https://blackcanyoninn.com/",
     "rsvpDeadlineDisplay": "August 1, 2027",
     "seatingPublished": False,
 }
@@ -75,70 +78,89 @@ SITE_CONFIG: dict[str, Any] = {
 EVENTS: dict[str, dict[str, Any]] = {
     "welcome-drinks": {
         "order": 1,
-        "day": "Friday, September 17, 2027",
-        "title": "Welcome Drinks by the Creek",
-        "time": "7:00 PM – 9:30 PM",
-        "venue": "Pine Creek Terrace",
-        "description": "Kick off the weekend with craft cocktails, Colorado microbrews, and wood-fired flatbreads under the string lights.",
+        "day": "Monday, September 13, 2027",
+        "title": "Welcome Drinks in Estes Park",
+        "time": "6:30 PM – 9:00 PM",
+        "venue": "Estes Park, CO",
+        "description": "Arriving Monday evening? Join us for casual welcome drinks and light bites as everyone settles into the mountains.",
         "attire": "Mountain Smart Casual",
     },
     "ceremony-reception": {
         "order": 2,
-        "day": "Saturday, September 18, 2027",
+        "day": "Tuesday, September 14, 2027",
         "title": "Ceremony, Cocktails & Reception",
-        "time": "4:00 PM – 10:30 PM",
-        "venue": "Aspen Ridge Overlook & Timber Barn",
-        "description": "Unplugged outdoor ceremony overlooking the golden aspens, followed by sunset cocktails, dinner, toasts, and dancing.",
+        "time": "4:00 PM – 10:00 PM",
+        "venue": "Black Canyon Inn • 800 MacGregor Ave, Estes Park, CO",
+        "description": "Outdoor mountain ceremony overlooking Lumpy Ridge and MacGregor Ranch, followed by sunset cocktails, dinner, and dancing on-site at Black Canyon Inn.",
         "attire": "Mountain Cocktail Attire",
     },
     "farewell-brunch": {
         "order": 3,
-        "day": "Sunday, September 19, 2027",
-        "title": "Farewell Coffee & Pastries",
+        "day": "Wednesday, September 15, 2027",
+        "title": "Farewell Coffee & Morning Send-Off",
         "time": "9:30 AM – 11:30 AM",
-        "venue": "Lodge Sunroom",
-        "description": "Drop by on your way down the mountain for fresh espresso, warm pastries, fruit, and one last hug.",
-        "attire": "Travel Comfortable",
+        "venue": "Black Canyon Inn",
+        "description": "Stop by for fresh espresso and warm pastries before exploring Rocky Mountain National Park or heading back down the canyon.",
+        "attire": "Travel / Hiking Casual",
     },
 }
 
 TRAVEL: dict[str, dict[str, Any]] = {
-    "flights-and-drive": {
+    "onsite-stay": {
         "order": 1,
-        "title": "Flying Into Denver (DEN)",
-        "description": "Denver International Airport is a scenic 1 hr 45 min drive west along I-70. Rental cars and mountain shuttles depart from the main terminal hourly.",
-        "linkLabel": "DEN Airport Ground Transit",
-        "linkUrl": "https://www.flydenver.com/",
+        "title": "Stay On-Site: Black Canyon Inn",
+        "description": "Our ceremony and reception take place at Black Canyon Inn (800 MacGregor Ave, Estes Park, CO 80517). Guests can stay right on the property in luxury suites or 1-, 2-, and 3-bedroom condos featuring full kitchens, gas fireplaces, and private mountain-view balconies (reservations: 970-586-8113).",
+        "linkLabel": "Black Canyon Inn Website & Lodging",
+        "linkUrl": "https://blackcanyoninn.com/",
     },
-    "lodging-block": {
+    "directions-parking": {
         "order": 2,
-        "title": "Alpine Ridge Lodge Room Block",
-        "description": "We reserved a block of discounted king and double-queen rooms five minutes from the ceremony meadow. Book under 'Christensen Wedding' by July 15, 2027.",
-        "linkLabel": "View FAQ & Shuttle Info",
-        "linkUrl": "#faq",
+        "title": "Venue Address & Driving Directions",
+        "description": "Black Canyon Inn sits on a secluded granite hillside at 800 MacGregor Ave, Estes Park, CO 80517 — less than a mile north of downtown Estes Park and minutes from Rocky Mountain National Park. Complimentary on-site parking is available.",
+        "linkLabel": "Open 800 MacGregor Ave in Google Maps",
+        "linkUrl": "https://maps.google.com/?q=Black+Canyon+Inn,+800+MacGregor+Ave,+Estes+Park,+CO+80517",
+    },
+    "flights-shuttle": {
+        "order": 3,
+        "title": "Flying Into Denver (DEN) & Shuttles",
+        "description": "Denver International Airport (DEN) is roughly 75 miles (1 hr 30 min – 1 hr 45 min) southeast of Estes Park via US-36 W through Boulder and Lyons. Rental cars are available at DEN, and Estes Park Shuttle runs daily door-to-door service straight to Black Canyon Inn.",
+        "linkLabel": "Estes Park Airport Shuttle",
+        "linkUrl": "https://www.estesparkshuttle.com/",
+    },
+    "nearby-lodging": {
+        "order": 4,
+        "title": "Additional Estes Park Lodging",
+        "description": "Prefer a hotel or riverfront cabin in town? Downtown Estes Park is a 3-minute drive (or 15-minute walk) from Black Canyon Inn, with plenty of boutique hotels, lodges, and vacation rentals nearby.",
+        "linkLabel": "Explore Estes Park Places to Stay",
+        "linkUrl": "https://www.visitestespark.com/places-to-stay/",
     },
 }
 
 FAQS: dict[str, dict[str, Any]] = {
-    "weather": {
+    "venue-location": {
         "order": 1,
-        "question": "What is the weather like in mid-September?",
-        "answer": "Mid-September is peak golden-aspen season in the Rockies: sunny 65–70°F afternoons and crisp 40–45°F evenings. Bring a warm layer for sunset cocktails.",
+        "question": "Where are the ceremony and reception located?",
+        "answer": "Both the ceremony and reception are on-site at Black Canyon Inn, 800 MacGregor Ave, Estes Park, CO 80517 — no driving between venues required!",
     },
-    "plus-ones": {
+    "weather": {
         "order": 2,
-        "question": "Can I bring a plus-one or children?",
-        "answer": "Our celebration is an intimate ~60-guest weekend. Every invited member of your household is listed by name when you enter your RSVP code.",
+        "question": "What is the weather like in Estes Park in mid-September?",
+        "answer": "Mid-September is peak golden-aspen and elk-bugling season in Estes Park! Expect sunny 68–72°F afternoons and crisp 40–45°F mountain evenings. Bring a warm layer for sunset.",
     },
     "altitude": {
         "order": 3,
-        "question": "Any tips for the mountain elevation?",
-        "answer": "Our venue sits at approximately 8,200 feet. Start hydrating the day before you travel, wear sunscreen, and pace yourself on that first mountain cocktail!",
+        "question": "How high is the elevation at Black Canyon Inn?",
+        "answer": "Estes Park sits at 7,522 feet above sea level. Start drinking extra water the day before you travel, wear sunscreen during the day, and take it easy on your first mountain cocktail!",
     },
-    "shuttle": {
+    "plus-ones": {
         "order": 4,
-        "question": "Is parking or shuttle transportation provided?",
-        "answer": "Complimentary shuttles run between Alpine Ridge Lodge and Aspen Ridge Overlook starting at 3:15 PM on Saturday, with return loops from 9:00 PM to 10:45 PM.",
+        "question": "Can I bring a plus-one or children?",
+        "answer": "Because our celebration is an intimate ~60-guest gathering, every invited guest in your household appears by name when you enter your RSVP access code.",
+    },
+    "rmnp": {
+        "order": 5,
+        "question": "How close is Rocky Mountain National Park?",
+        "answer": "Black Canyon Inn is under 10 minutes from both the Fall River and Beaver Meadows entrances to Rocky Mountain National Park. Note that September typically uses RMNP's Timed Entry Permit system if you plan to hike Bear Lake Road or drive Trail Ridge Road.",
     },
 }
 
@@ -194,20 +216,24 @@ def seed(
 
     batch.set(db.collection("config").document("site"), SITE_CONFIG, merge=True)
 
-    for doc_id, payload in EVENTS.items():
-        batch.set(db.collection("events").document(doc_id), payload)
-
-    for doc_id, payload in TRAVEL.items():
-        batch.set(db.collection("travel").document(doc_id), payload)
-
-    for doc_id, payload in FAQS.items():
-        batch.set(db.collection("faqs").document(doc_id), payload)
+    synced_collections = (
+        ("events", EVENTS),
+        ("travel", TRAVEL),
+        ("faqs", FAQS),
+    )
+    for coll_name, desired_docs in synced_collections:
+        coll_ref = db.collection(coll_name)
+        for existing_snap in coll_ref.stream():
+            if existing_snap.id not in desired_docs:
+                batch.delete(existing_snap.reference)
+        for doc_id, payload in desired_docs.items():
+            batch.set(coll_ref.document(doc_id), payload)
 
     for doc_id, payload in INITIAL_SEATING.items():
         batch.set(db.collection("seating").document(doc_id), payload, merge=True)
 
     batch.commit()
-    print("Seeded public collections: config, events, travel, faqs, seating.")
+    print("Seeded and reconciled public collections: config, events, travel, faqs, seating.")
 
     if create_demo_rsvp:
         code = generate_random_code()

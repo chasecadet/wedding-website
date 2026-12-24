@@ -54,11 +54,18 @@ function applySiteConfig(site) {
   const coupleEl = document.getElementById("hero-couple");
   const dateEl = document.getElementById("hero-date");
   const locEl = document.getElementById("hero-location");
+  const venueLinkEl = document.getElementById("hero-venue-link");
   const rsvpNoteEl = document.getElementById("rsvp-deadline-note");
 
   if (coupleEl && site.coupleNames) coupleEl.textContent = site.coupleNames;
   if (dateEl && site.weddingDateDisplay) dateEl.textContent = site.weddingDateDisplay;
   if (locEl && site.locationDisplay) locEl.textContent = site.locationDisplay;
+  if (venueLinkEl && site.venueName && site.venueAddress) {
+    venueLinkEl.textContent = `${site.venueName} — ${site.venueAddress}`;
+    if (site.venueUrl && /^https?:\/\//i.test(site.venueUrl)) {
+      venueLinkEl.href = site.venueUrl;
+    }
+  }
   if (rsvpNoteEl && site.rsvpDeadlineDisplay) {
     rsvpNoteEl.textContent = `Kindly reply by ${site.rsvpDeadlineDisplay} using the household access code printed on your invitation.`;
   }
