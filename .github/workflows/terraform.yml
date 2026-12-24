@@ -1,0 +1,87 @@
+name: Terraform & Firestore Security Rules
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - "terraform/**"
+      - "firestore/**"
+      - ".github/workflows/terraform.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "terraform/**"
+      - "firestore/**"
+      - ".github/workflows/terraform.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: "terraform-infrastructure"
+  cancel-in-progress: false
+
+env:
+  TF_IN_AUTOMATION: "true"
+  WORKING_DIR: "terraform"
+  TF_VAR_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_tfstate_bucket: ${{ vars.GCP_TFSTATE_BUCKET }}
+  TF_VAR_github_repo: ${{ github.repository }}
+
+jobs:
+  terraform:
+    name: Plan & Apply Infrastructure
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ${{ env.WORKING_DIR }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.9.8"
+          terraform_wrapper: false
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive
+
+      - name: Verify GitHub Actions WIF variables
+        run: |
+          if [ -z "${{ vars.GCP_WIF_PROVIDER }}" ] || [ -z "${{ vars.GCP_DEPLOY_SA_EMAIL }}" ] || [ -z "${{ vars.GCP_PROJECT_ID }}" ] || [ -z "${{ vars.GCP_TFSTATE_BUCKET }}" ]; then
+            echo "::error::Missing required repository variables (GCP_PROJECT_ID, GCP_TFSTATE_BUCKET, GCP_WIF_PROVIDER, or GCP_DEPLOY_SA_EMAIL)."
+            exit 1
+          fi
+
+      - name: Authenticate to Google Cloud via Workload Identity Federation
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DEPLOY_SA_EMAIL }}
+
+      - name: Terraform Init
+        run: terraform init -input=false -backend-config="bucket=${{ vars.GCP_TFSTATE_BUCKET }}"
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      - name: Terraform Plan
+        run: |
+          terraform plan -input=false -no-color -out=tfplan | tee plan.txt
+          {
+            echo "### Terraform Plan"
+            echo '```terraform'
+            tail -n 120 plan.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Terraform Apply (main branch only)
+        if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+        run: terraform apply -input=false -auto-approve tfplan

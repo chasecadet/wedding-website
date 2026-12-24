@@ -1,0 +1,99 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: format check for access codes (uppercase alphanumeric + hyphen, 4-24 chars)
+    function isValidCodeFormat(code) {
+      return code is string
+        && code.size() >= 4
+        && code.size() <= 24
+        && code.matches('^[A-Z0-9-]+$');
+    }
+
+    // Public read-only collections (managed exclusively via firebase-admin CLI)
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /events/{eventId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /travel/{itemId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /faqs/{faqId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /seating/{tableId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Access-code-gated RSVPs:
+    // - Single-document lookup (`get`) allowed only if caller knows exact `{code}`
+    // - Collection enumeration (`list`) strictly denied
+    // - Household creation/deletion strictly denied (seeded via firebase-admin)
+    // - Updates allowed only when admin-seeded roster fields remain unchanged
+    match /rsvps/{code} {
+      allow get: if isValidCodeFormat(code);
+      allow list: if false;
+      allow create, delete: if false;
+
+      allow update: if isValidCodeFormat(code)
+        // Reject changes once RSVP window is locked by admin
+        && resource.data.locked != true
+        // Enforce strict field whitelist
+        && request.resource.data.keys().hasOnly([
+          'code',
+          'partyName',
+          'maxGuests',
+          'locked',
+          'invitedMembers',
+          'attendingMembers',
+          'mealChoices',
+          'dietaryNotes',
+          'songRequest',
+          'email',
+          'message',
+          'responded',
+          'updatedAt'
+        ])
+        // Admin-seeded identity & roster fields are immutable
+        && request.resource.data.code == resource.data.code
+        && request.resource.data.partyName == resource.data.partyName
+        && request.resource.data.maxGuests == resource.data.maxGuests
+        && request.resource.data.locked == resource.data.locked
+        && request.resource.data.invitedMembers == resource.data.invitedMembers
+        // Validate guest-submitted RSVP payload
+        && request.resource.data.responded is bool
+        && request.resource.data.attendingMembers is list
+        && request.resource.data.attendingMembers.size() <= resource.data.maxGuests
+        && resource.data.invitedMembers.hasAll(request.resource.data.attendingMembers)
+        && request.resource.data.mealChoices is map
+        && request.resource.data.mealChoices.size() <= resource.data.maxGuests
+        && resource.data.invitedMembers.hasAll(request.resource.data.mealChoices.keys())
+        && request.resource.data.dietaryNotes is string
+        && request.resource.data.dietaryNotes.size() <= 500
+        && request.resource.data.songRequest is string
+        && request.resource.data.songRequest.size() <= 200
+        && request.resource.data.email is string
+        && request.resource.data.email.size() <= 254
+        && request.resource.data.message is string
+        && request.resource.data.message.size() <= 1000
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

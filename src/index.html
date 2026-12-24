@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chase &amp; Ashley | September 2027 Wedding</title>
+  <meta name="description" content="Join Chase and Ashley in the Colorado Rockies in September 2027 to celebrate our wedding weekend. View the schedule, travel details, seating chart, and RSVP.">
+  <meta name="theme-color" content="#24362B">
+  <link rel="canonical" href="https://chaseandashley.wedding/">
+
+  <!-- Hardcoded Open Graph / Social Link Preview Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Chase &amp; Ashley — September 2027">
+  <meta property="og:title" content="Chase &amp; Ashley | September 2027 Wedding">
+  <meta property="og:description" content="Join us in the Colorado Rockies in September 2027 to celebrate our wedding weekend. View the schedule, travel details, seating chart, and RSVP.">
+  <meta property="og:url" content="https://chaseandashley.wedding/">
+  <meta property="og:image" content="https://chaseandashley.wedding/images/og-cover.webp">
+  <meta property="og:image:type" content="image/webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Chase and Ashley — September 2027 Wedding in the Rockies">
+
+  <!-- Twitter / iMessage / Slack Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Chase &amp; Ashley | September 2027 Wedding">
+  <meta name="twitter:description" content="Celebrate with us in September 2027. Weekend schedule, travel &amp; lodging, RSVP, and seating chart.">
+  <meta name="twitter:image" content="https://chaseandashley.wedding/images/og-cover.webp">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div id="setup-banner" class="setup-banner" hidden role="status">
+    <span>Preview mode: update <code>src/js/firebase-config.js</code> with your Firebase Web SDK keys and run <code>scripts/seed_data.py</code> to connect live Firestore data.</span>
+  </div>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a href="#top" class="brand-mark" aria-label="Chase and Ashley home">C &amp; A</a>
+      <button
+        type="button"
+        id="nav-toggle"
+        class="nav-toggle"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
+        <a href="#schedule">Schedule</a>
+        <a href="#travel">Travel &amp; Stay</a>
+        <a href="#faq">FAQ</a>
+        <a href="#rsvp" class="nav-cta">RSVP</a>
+        <a href="#seating">Seating</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="hero-inner container">
+        <p class="eyebrow" id="hero-eyebrow">Together With Their Families</p>
+        <h1 class="hero-title" id="hero-couple">Chase &amp; Ashley</h1>
+        <p class="hero-meta">
+          <span id="hero-date">Saturday, September 18, 2027</span>
+          <span class="meta-divider" aria-hidden="true">&bull;</span>
+          <span id="hero-location">Colorado Rockies</span>
+        </p>
+        <p class="hero-countdown" id="hero-countdown" aria-live="polite"></p>
+        <div class="hero-actions">
+          <a href="#rsvp" class="btn btn-primary">RSVP With Invite Code</a>
+          <a href="#schedule" class="btn btn-outline">Weekend Schedule</a>
+        </div>
+        <figure class="hero-figure">
+          <img
+            src="./images/hero-mountains.webp"
+            alt="Golden September aspens and alpine peaks in the Rockies"
+            width="1200"
+            height="640"
+            fetchpriority="high"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <!-- Weekend Schedule -->
+    <section id="schedule" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">The Weekend</p>
+          <h2>Schedule of Events</h2>
+          <p class="section-subtitle" id="schedule-subtitle">Three autumn days in the mountains with our favorite sixty people.</p>
+        </div>
+        <div id="schedule-list" class="timeline-grid" aria-live="polite">
+          <p class="loading-state">Loading weekend schedule&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Travel & Lodging -->
+    <section id="travel" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Getting Here</p>
+          <h2>Travel &amp; Lodging</h2>
+          <p class="section-subtitle">Flights, mountain drives, and room blocks reserved for our guests.</p>
+        </div>
+        <div id="travel-list" class="card-grid" aria-live="polite">
+          <p class="loading-state">Loading travel details&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container container-narrow">
+        <div class="section-heading">
+          <p class="eyebrow">Good to Know</p>
+          <h2>Frequently Asked Questions</h2>
+        </div>
+        <div id="faq-list" class="faq-accordion" aria-live="polite">
+          <p class="loading-state">Loading FAQs&hellip;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Access-Code-Gated RSVP -->
+    <section id="rsvp" class="section rsvp-section">
+      <div class="container container-narrow">
+        <div class="section-heading">
+          <p class="eyebrow">Kindly Reply</p>
+          <h2>RSVP</h2>
+          <p class="section-subtitle" id="rsvp-deadline-note">
+            Enter the household invitation code printed on your RSVP card.
+          </p>
+        </div>
+
+        <div class="card rsvp-card">
+          <form id="rsvp-lookup-form" class="lookup-form" novalidate>
+            <label for="rsvp-code-input" class="field-label">Household Access Code</label>
+            <div class="lookup-row">
+              <input
+                type="text"
+                id="rsvp-code-input"
+                name="code"
+                placeholder="Enter invite code"
+                autocomplete="off"
+                autocapitalize="characters"
+                spellcheck="false"
+                maxlength="24"
+                required
+              >
+              <button type="submit" id="rsvp-lookup-btn" class="btn btn-primary">Find Invitation</button>
+            </div>
+            <p id="rsvp-lookup-feedback" class="form-feedback" role="alert" hidden></p>
+          </form>
+
+          <form id="rsvp-party-form" class="party-form" hidden novalidate>
+            <div class="party-header">
+              <div>
+                <p class="eyebrow">Invitation For</p>
+                <h3 id="rsvp-party-name"></h3>
+              </div>
+              <button type="button" id="rsvp-change-code-btn" class="btn-text">Use different code</button>
+            </div>
+
+            <div id="rsvp-status-banner" class="status-pill" hidden></div>
+
+            <fieldset id="rsvp-fieldset" class="rsvp-fieldset">
+              <legend class="field-label">Check everyone in your party who will be attending</legend>
+              <p class="field-hint">Leave all boxes unchecked if your household is unable to attend.</p>
+              <div id="rsvp-members-list" class="members-list"></div>
+
+              <div class="form-group">
+                <label for="rsvp-dietary" class="field-label">Dietary Restrictions or Allergies</label>
+                <textarea
+                  id="rsvp-dietary"
+                  name="dietaryNotes"
+                  rows="2"
+                  maxlength="500"
+                  placeholder="Gluten-free, nut allergy, vegan, etc."
+                ></textarea>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="rsvp-email" class="field-label">Email for Weekend Updates</label>
+                  <input
+                    type="email"
+                    id="rsvp-email"
+                    name="email"
+                    maxlength="254"
+                    placeholder="you@example.com"
+                  >
+                </div>
+                <div class="form-group">
+                  <label for="rsvp-song" class="field-label">Song That Gets You on the Dance Floor</label>
+                  <input
+                    type="text"
+                    id="rsvp-song"
+                    name="songRequest"
+                    maxlength="200"
+                    placeholder="Artist — Song Title"
+                  >
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="rsvp-message" class="field-label">Note to Chase &amp; Ashley (Optional)</label>
+                <textarea
+                  id="rsvp-message"
+                  name="message"
+                  rows="3"
+                  maxlength="1000"
+                  placeholder="Share advice, travel plans, or a note for the couple..."
+                ></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" id="rsvp-submit-btn" class="btn btn-primary btn-block">Save RSVP</button>
+              </div>
+            </fieldset>
+
+            <p id="rsvp-submit-feedback" class="form-feedback" role="status" hidden></p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Public Seating Chart -->
+    <section id="seating" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Reception Dinner</p>
+          <h2>Find Your Seat</h2>
+          <p class="section-subtitle" id="seating-subtitle">Search your name or browse reception tables below.</p>
+        </div>
+
+        <div class="seating-controls">
+          <label for="seating-search" class="sr-only">Search guest or table name</label>
+          <div class="search-box">
+            <input
+              type="search"
+              id="seating-search"
+              placeholder="Search guest name or table (e.g. Jordan or Maroon Bells)..."
+              autocomplete="off"
+            >
+            <button type="button" id="seating-clear-btn" class="btn-text" hidden>Clear</button>
+          </div>
+          <p id="seating-match-count" class="seating-count" aria-live="polite"></p>
+        </div>
+
+        <div id="seating-grid" class="seating-grid" aria-live="polite">
+          <p class="loading-state">Loading seating chart&hellip;</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-names">Chase &amp; Ashley</p>
+      <p class="footer-meta">September 2027 &bull; <a href="https://chaseandashley.wedding">chaseandashley.wedding</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./js/rsvp.js"></script>
+  <script type="module" src="./js/seating.js"></script>
+</body>
+</html>
